@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>2027 정미년 무료 사주 · 신년운세</title>
+  <meta name="description" content="회원가입 없이 생년월일시만 입력하면 바로 보는 2027년 정미년 무료 신년운세, 사주팔자 만세력, 오행 분석, 오늘의 운세." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700&family=Noto+Serif+KR:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="hero">
+      <div class="badge">2027 丁未年 · 무료 만세력</div>
+      <h1>2027 신년운세 &amp; 무료 사주</h1>
+      <p class="subtitle">회원가입 없이 10초 만에 확인하는 내 사주팔자와 정미년 흐름</p>
+    </header>
+
+    <!-- 상단 광고 슬롯 (AdSense / 제휴 배너 연동 위치) -->
+    <div class="ad-slot" id="ad-top" aria-label="광고 영역">
+      <span>AD · 상단 배너 영역 (승인 후 자동 노출)</span>
+    </div>
+
+    <!-- 입력 화면 -->
+    <main id="input-section" class="card form-card">
+      <form id="saju-form">
+        <div class="field-group">
+          <label class="field-label">성별</label>
+          <div class="segmented" id="gender-group">
+            <button type="button" class="seg-btn active" data-val="M">남성</button>
+            <button type="button" class="seg-btn" data-val="F">여성</button>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label">달력 기준</label>
+          <div class="segmented" id="cal-group">
+            <button type="button" class="seg-btn active" data-val="solar">양력</button>
+            <button type="button" class="seg-btn" data-val="lunar">음력</button>
+          </div>
+          <label class="checkbox-row hidden" id="leap-wrap">
+            <input type="checkbox" id="is-leap" />
+            <span>윤달입니다</span>
+          </label>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label">생년월일</label>
+          <div class="date-grid">
+            <select id="birth-year" aria-label="출생 연도"></select>
+            <select id="birth-month" aria-label="출생 월"></select>
+            <select id="birth-day" aria-label="출생 일"></select>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="birth-hour">태어난 시간</label>
+          <select id="birth-hour">
+            <option value="-1">태어난 시간 모름 (삼주로 보기)</option>
+            <option value="0">자시 (23:30 ~ 01:29)</option>
+            <option value="1">축시 (01:30 ~ 03:29)</option>
+            <option value="2">인시 (03:30 ~ 05:29)</option>
+            <option value="3">묘시 (05:30 ~ 07:29)</option>
+            <option value="4">진시 (07:30 ~ 09:29)</option>
+            <option value="5">사시 (09:30 ~ 11:29)</option>
+            <option value="6">오시 (11:30 ~ 13:29)</option>
+            <option value="7">미시 (13:30 ~ 15:29)</option>
+            <option value="8">신시 (15:30 ~ 17:29)</option>
+            <option value="9">유시 (17:30 ~ 19:29)</option>
+            <option value="10">술시 (19:30 ~ 21:29)</option>
+            <option value="11">해시 (21:30 ~ 23:29)</option>
+          </select>
+        </div>
+
+        <p id="form-error" class="error-msg hidden"></p>
+
+        <button type="submit" class="primary-btn">무료 사주 · 2027 운세 보기</button>
+      </form>
+    </main>
+
+    <!-- 결과 화면 -->
+    <section id="result-section" class="hidden">
+      <div class="card summary-card">
+        <div class="summary-meta" id="res-meta"></div>
+        <h2 class="ilgan-title" id="res-ilgan-title"></h2>
+        <p class="ilgan-summary" id="res-ilgan-summary"></p>
+
+        <div class="pillars-grid" id="res-pillars"></div>
+
+        <div class="ohaeng-box">
+          <div class="ohaeng-head">
+            <span>내 사주 오행 균형</span>
+            <span class="ohaeng-note" id="res-ohaeng-note"></span>
+          </div>
+          <div class="ohaeng-bars" id="res-ohaeng-bars"></div>
+        </div>
+      </div>
+
+      <!-- 중간 광고 슬롯 -->
+      <div class="ad-slot" id="ad-mid" aria-label="광고 영역">
+        <span>AD · 결과 중간 배너 영역</span>
+      </div>
+
+      <div class="card fortune-card">
+        <div class="tab-bar">
+          <button type="button" class="tab-btn active" data-tab="y2027">2027 신년운세</button>
+          <button type="button" class="tab-btn" data-tab="today">오늘의 운세</button>
+        </div>
+
+        <div id="tab-y2027" class="tab-panel">
+          <div class="score-banner">
+            <div>
+              <div class="score-label">2027 정미년 총운 지수</div>
+              <div class="score-keyword" id="y2027-keyword"></div>
+            </div>
+            <div class="score-num" id="y2027-score"></div>
+          </div>
+
+          <div class="fortune-block">
+            <h3>총운 흐름</h3>
+            <p id="y2027-overall"></p>
+          </div>
+          <div class="fortune-block">
+            <h3>재물 · 금전운</h3>
+            <p id="y2027-wealth"></p>
+          </div>
+          <div class="fortune-block">
+            <h3>직장 · 사업운</h3>
+            <p id="y2027-work"></p>
+          </div>
+          <div class="fortune-block">
+            <h3>애정 · 대인운</h3>
+            <p id="y2027-love"></p>
+          </div>
+          <div class="fortune-block highlight-box">
+            <h3>월별 핵심 &amp; 개운 팁</h3>
+            <p id="y2027-months"></p>
+            <div class="lucky-grid" id="y2027-lucky"></div>
+          </div>
+        </div>
+
+        <div id="tab-today" class="tab-panel hidden">
+          <div class="score-banner">
+            <div>
+              <div class="score-label" id="today-date"></div>
+              <div class="score-keyword" id="today-title"></div>
+            </div>
+            <div class="score-num" id="today-score"></div>
+          </div>
+          <div class="fortune-block">
+            <h3>오늘의 한마디</h3>
+            <p id="today-msg"></p>
+          </div>
+          <div class="fortune-block">
+            <h3>타고난 강점과 조언</h3>
+            <p id="res-strength"></p>
+            <p id="res-caution" class="muted-text"></p>
+          </div>
+        </div>
+      </div>
+
+      <div class="action-row">
+        <button type="button" id="share-btn" class="secondary-btn">결과 공유하기</button>
+        <button type="button" id="reset-btn" class="ghost-btn">다른 생일 보기</button>
+      </div>
+      <p id="share-toast" class="toast hidden">결과 요약이 복사되었습니다!</p>
+    </section>
+
+    <footer class="footer">
+      <div class="ad-slot" id="ad-bottom" aria-label="광고 영역">
+        <span>AD · 하단 배너 영역</span>
+      </div>
+      <p>본 서비스는 전통 명리학 만세력을 바탕으로 한 참고용 무료 운세입니다.</p>
+    </footer>
+  </div>
+
+  <script src="lunar_data.js"></script>
+  <script src="saju.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
