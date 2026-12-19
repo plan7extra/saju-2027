@@ -373,3 +373,280 @@ select {
   font-size: 11.5px;
   color: #6d7287;
 }
+
+/* =========================================================
+   v2 부분 유료화 UI (무료 20~30% + 1,900원 잠금 70~80%)
+   ========================================================= */
+
+/* 하단 미니 광고 슬롯 (최소 1개) */
+.ad-slot-mini {
+  margin: 10px 0 8px;
+  min-height: 40px;
+  font-size: 11px;
+  opacity: 0.8;
+  border-color: #2c3040;
+}
+
+/* 잠금 영역 */
+.paid-zone {
+  position: relative;
+  margin-top: 2px;
+}
+
+.paid-zone.is-locked {
+  min-height: 432px;
+}
+
+/* 오늘의 운세 잠금 영역은 내용이 짧아 높이를 줄임 */
+#paid-zone-today.is-locked {
+  min-height: 292px;
+}
+
+.paid-content {
+  transition: filter 0.25s ease, opacity 0.25s ease;
+}
+
+.paid-zone.is-locked .paid-content {
+  filter: blur(6px);
+  opacity: 0.55;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-select: none;
+  max-height: 432px;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 60%, rgba(0, 0, 0, 0.35) 90%, rgba(0, 0, 0, 0.12) 100%);
+  mask-image: linear-gradient(180deg, #000 0%, #000 60%, rgba(0, 0, 0, 0.35) 90%, rgba(0, 0, 0, 0.12) 100%);
+}
+
+.lock-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 2px;
+}
+
+.lock-card {
+  width: 100%;
+  background: linear-gradient(160deg, rgba(40, 35, 25, 0.96) 0%, rgba(27, 29, 37, 0.97) 68%);
+  border: 1px solid rgba(228, 184, 98, 0.68);
+  border-radius: 16px;
+  padding: 18px 16px 15px;
+  text-align: center;
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.55), inset 0 0 0 1px rgba(228, 184, 98, 0.07);
+  -webkit-backdrop-filter: blur(3px);
+  backdrop-filter: blur(3px);
+}
+
+.lock-eyebrow {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--gold);
+  letter-spacing: 0.01em;
+  margin-bottom: 6px;
+}
+
+.lock-title {
+  font-family: 'Noto Serif KR', serif;
+  font-size: 16.5px;
+  font-weight: 700;
+  line-height: 1.45;
+  color: var(--text);
+  margin-bottom: 10px;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
+.lock-list {
+  list-style: none;
+  margin: 0 0 14px;
+  padding: 0;
+  text-align: left;
+  display: grid;
+  gap: 5px;
+}
+
+.lock-list li {
+  position: relative;
+  padding-left: 18px;
+  font-size: 12.5px;
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+.lock-list li::before {
+  content: "✓";
+  position: absolute;
+  left: 2px;
+  top: 0;
+  color: var(--gold);
+  font-weight: 700;
+}
+
+.lock-sub {
+  font-size: 12.5px;
+  color: var(--muted);
+  margin: 0 0 12px;
+  line-height: 1.55;
+}
+
+.lock-btn {
+  width: 100%;
+  padding: 13px 12px;
+  border: none;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #f0c97a 0%, #c8963e 100%);
+  color: #161410;
+  font-size: 14.5px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 6px 16px rgba(200, 150, 62, 0.3);
+}
+
+.lock-btn:active { transform: translateY(1px); }
+
+.lock-pay-methods {
+  margin-top: 9px;
+  font-size: 11.5px;
+  color: var(--muted);
+  letter-spacing: 0.01em;
+}
+
+/* 잠금 해제 배지 */
+.unlocked-badge {
+  background: rgba(59, 178, 115, 0.12);
+  border: 1px solid rgba(59, 178, 115, 0.4);
+  color: #7fe3aa;
+  border-radius: 10px;
+  padding: 9px 12px;
+  font-size: 12.5px;
+  font-weight: 600;
+  margin-bottom: 14px;
+  text-align: center;
+}
+
+/* 월별 12개월 흐름 */
+.monthly-list {
+  display: grid;
+  gap: 7px;
+  margin-top: 4px;
+}
+
+.month-row {
+  display: grid;
+  grid-template-columns: 38px 1fr auto;
+  align-items: start;
+  gap: 9px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.04);
+  border-radius: 9px;
+  padding: 8px 10px;
+}
+
+.month-tag {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--gold);
+  background: var(--gold-dim);
+  border-radius: 6px;
+  text-align: center;
+  padding: 2px 0;
+}
+
+.month-text {
+  font-size: 13px;
+  color: var(--text);
+  line-height: 1.5;
+}
+
+.month-score {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--muted);
+  white-space: nowrap;
+  padding-top: 2px;
+}
+
+.month-row.is-good .month-score { color: var(--gold); }
+.month-row.is-caution .month-score { color: #ff8c94; }
+
+.months-summary {
+  font-size: 13px;
+  color: var(--text);
+  margin: 0 0 8px;
+}
+
+/* 결제 안내 모달 */
+.modal {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+
+.modal-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(5, 6, 10, 0.72);
+  -webkit-backdrop-filter: blur(2px);
+  backdrop-filter: blur(2px);
+}
+
+.modal-card {
+  position: relative;
+  width: 100%;
+  max-width: 320px;
+  background: var(--card);
+  border: 1px solid rgba(228, 184, 98, 0.5);
+  border-radius: 16px;
+  padding: 22px 18px 18px;
+  text-align: center;
+  box-shadow: 0 18px 44px rgba(0, 0, 0, 0.55);
+}
+
+.modal-icon { font-size: 26px; margin-bottom: 8px; }
+
+.modal-card h3 {
+  margin: 0 0 8px;
+  font-size: 16.5px;
+  color: var(--text);
+  line-height: 1.4;
+}
+
+.modal-card p {
+  margin: 0 0 16px;
+  font-size: 13px;
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+.modal-close { width: 100%; }
+
+/* 오늘의 운세: 무료 영역은 일진 + 한 줄 요약만, 점수는 잠금 상세 영역에 표시 */
+.score-banner--today {
+  align-items: flex-start;
+}
+
+.today-detail-score {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: var(--card-soft);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 8px 12px;
+  margin-bottom: 12px;
+  font-size: 12.5px;
+  color: var(--muted);
+  font-weight: 600;
+}
+
+.today-detail-score strong {
+  font-family: 'Noto Serif KR', serif;
+  font-size: 18px;
+  color: var(--gold);
+}
