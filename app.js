@@ -1,4 +1,24 @@
 (function () {
+  // =========================================================================
+  // 🔥 1/15 한정 특가 프로모션 (2027-01-15 23:59:59 KST 마감 → 이후 자동 정가 복귀)
+  // =========================================================================
+  const PROMO_END_AT = new Date("2027-01-15T23:59:59+09:00").getTime();
+  const IS_PROMO_ACTIVE = Date.now() <= PROMO_END_AT;
+  // 마감일(1/15)을 D-DAY로 두는 계산: 2026-12-23 기준 D-23
+  const PROMO_DDAY = Math.max(0, Math.ceil((PROMO_END_AT - Date.now()) / 86400000) - 1);
+  const REGULAR_PRICE = 1900;
+  const PROMO_PRICE = 1000;
+
+  // 할인 중일 때만 특가 배너·취소선·특가 문구를 노출 (종료 후엔 원래 문구 그대로)
+  function applyPromoUI() {
+    if (!IS_PROMO_ACTIVE) return;
+    document.body.classList.add("promo-active");
+    document.querySelectorAll("[data-promo-dday]").forEach((el) => {
+      el.textContent = PROMO_DDAY > 0 ? "D-" + PROMO_DDAY : "D-DAY";
+    });
+  }
+  applyPromoUI();
+
   const yearSel = document.getElementById("birth-year");
   const monthSel = document.getElementById("birth-month");
   const daySel = document.getElementById("birth-day");
@@ -22,7 +42,7 @@
     userid: "plan7extra",
     shopname: "2027 무료 사주",
     goodname: "2027 신년운세 전체 풀이",
-    price: 1900
+    price: IS_PROMO_ACTIVE ? PROMO_PRICE : REGULAR_PRICE
   };
 
   // 잠금 해제 상태 저장 키 (localStorage)
@@ -387,6 +407,9 @@
   window.SajuPay = {
     PAYAPP_CONFIG,
     requestPayment,
-    unlockAccess
+    unlockAccess,
+    PROMO_END_AT,
+    IS_PROMO_ACTIVE,
+    PROMO_DDAY
   };
 })();
