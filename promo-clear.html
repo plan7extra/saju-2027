@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head><meta charset="utf-8"><meta name="robots" content="noindex"><title>promo verification clear</title></head>
+<body>
+<pre id="out">clearing...</pre>
+<script>
+var keys = ["saju2027_unlocked", "gunghap2027_unlocked", "face2027_unlocked", "apt_paid_v1", "apt_state_v1"];
+var before = {}, after = {};
+keys.forEach(function (k) {
+  try { before[k] = localStorage.getItem(k); localStorage.removeItem(k); after[k] = localStorage.getItem(k); } catch (e) {}
+});
+document.getElementById("out").textContent = JSON.stringify({ before: before, after: after }, null, 2);
+</script>
+</body>
+</html>
